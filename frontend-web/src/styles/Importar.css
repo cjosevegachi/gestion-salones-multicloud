@@ -1,0 +1,311 @@
+/* ============================================================
+   IMPORTAR — estilos separados del componente
+   ============================================================ */
+
+.importar-header {
+  margin-bottom: 1.5rem;
+}
+
+.importar-title {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: #111827;
+}
+
+.importar-subtitle {
+  font-size: 0.9rem;
+  color: #6b7280;
+  margin-top: 0.2rem;
+}
+
+.importar-grid {
+  display: grid;
+  gap: 1.5rem;
+}
+
+/* ── Sección de importación ─────────────────────────────── */
+.seccion-card {
+  background: #fff;
+  border-radius: 20px;
+  border: 1px solid #e5e7eb;
+  padding: 1.25rem;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.02);
+}
+
+.seccion-header {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+@media (min-width: 640px) {
+  .seccion-header {
+    flex-direction: row;
+    align-items: flex-start;
+    justify-content: space-between;
+  }
+}
+
+.seccion-titulo {
+  font-weight: 700;
+  color: #111827;
+  font-size: 1.15rem;
+}
+
+.seccion-descripcion {
+  font-size: 0.85rem;
+  color: #6b7280;
+  margin-top: 0.2rem;
+}
+
+.seccion-descarga-btn {
+  font-size: 0.8rem;
+  color: #19A34A;
+  font-weight: 600;
+  text-decoration: underline;
+  flex-shrink: 0;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  text-align: left;
+}
+
+.seccion-descarga-btn:hover {
+  color: #15803d;
+}
+
+.seccion-columnas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+  margin-bottom: 1rem;
+}
+
+.columna-chip {
+  font-size: 0.75rem;
+  background: #f3f4f6;
+  color: #4b5563;
+  padding: 0.25rem 0.5rem;
+  border-radius: 9999px;
+  font-family: monospace;
+}
+
+.seccion-importar-btn {
+  margin-top: 1rem;
+  width: 100%;
+  background: #19A34A;
+  color: #fff;
+  font-size: 0.9rem;
+  font-weight: 600;
+  padding: 0.75rem 0;
+  border-radius: 12px;
+  border: none;
+  cursor: pointer;
+  transition: 0.2s;
+  box-shadow: 0 4px 12px rgba(25, 163, 74, 0.25);
+}
+
+.seccion-importar-btn:hover:not(:disabled) {
+  background: #15803d;
+}
+
+.seccion-importar-btn:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+/* ── Zona de subida (drag & drop) ────────────────────────── */
+.zona-subida {
+  border: 2px dashed #d1d5db;
+  border-radius: 16px;
+  padding: 1.75rem;
+  text-align: center;
+  cursor: pointer;
+  transition: border-color 0.15s, background-color 0.15s;
+}
+
+.zona-subida:hover {
+  border-color: #19A34A;
+  background: #f0fdf4;
+}
+
+.zona-subida.con-archivo {
+  border-color: #16a34a;
+  background: #f0fdf4;
+}
+
+.zona-subida-input {
+  display: none;
+}
+
+.zona-subida-archivo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  color: #15803d;
+}
+
+.zona-subida-archivo-nombre {
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.zona-subida-vacia {
+  color: #9ca3af;
+}
+
+.zona-subida-icono {
+  font-size: 1.75rem;
+  margin-bottom: 0.5rem;
+}
+
+.zona-subida-texto {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #4b5563;
+}
+
+.zona-subida-hint {
+  font-size: 0.75rem;
+  color: #9ca3af;
+  margin-top: 0.25rem;
+}
+
+/* ── Previsualización ─────────────────────────────────────── */
+.previsualizacion {
+  margin-top: 1rem;
+  overflow: hidden;
+  border-radius: 14px;
+  border: 1px solid #e5e7eb;
+}
+
+.previsualizacion-header {
+  padding: 0.5rem 1rem;
+  background: #f9fafb;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.previsualizacion-header-texto {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #6b7280;
+}
+
+.previsualizacion-tabla-wrap {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  max-height: 12rem;
+}
+
+.previsualizacion-tabla {
+  width: 100%;
+  font-size: 0.75rem;
+}
+
+.previsualizacion-th {
+  padding: 0.5rem 0.75rem;
+  text-align: left;
+  font-weight: 600;
+  color: #4b5563;
+  border-bottom: 1px solid #e5e7eb;
+  background: #f9fafb;
+  white-space: nowrap;
+}
+
+.previsualizacion-td {
+  padding: 0.5rem 0.75rem;
+  color: #374151;
+  white-space: nowrap;
+}
+
+.previsualizacion-fila:hover {
+  background: #f9fafb;
+}
+
+.previsualizacion-footer {
+  padding: 0.5rem 1rem;
+  background: #f9fafb;
+  border-top: 1px solid #e5e7eb;
+}
+
+.previsualizacion-footer-texto {
+  font-size: 0.75rem;
+  color: #9ca3af;
+}
+
+/* ── Resultado de importación ────────────────────────────── */
+.resultado {
+  margin-top: 1rem;
+  padding: 1rem;
+  background: #fff;
+  border-radius: 14px;
+  border: 1px solid #e5e7eb;
+}
+
+.resultado-titulo {
+  font-weight: 600;
+  color: #111827;
+  font-size: 0.95rem;
+  margin-bottom: 0.75rem;
+}
+
+.resultado-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(90px, 1fr));
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.resultado-box {
+  border-radius: 12px;
+  padding: 0.75rem;
+  text-align: center;
+}
+
+.resultado-box.creados      { background: #f0fdf4; }
+.resultado-box.actualizados { background: #eff6ff; }
+.resultado-box.errores      { background: #fef2f2; }
+
+.resultado-numero {
+  font-size: 1.4rem;
+  font-weight: 700;
+}
+
+.resultado-box.creados .resultado-numero      { color: #15803d; }
+.resultado-box.actualizados .resultado-numero { color: #1d4ed8; }
+.resultado-box.errores .resultado-numero      { color: #b91c1c; }
+
+.resultado-label {
+  font-size: 0.75rem;
+}
+
+.resultado-box.creados .resultado-label      { color: #16a34a; }
+.resultado-box.actualizados .resultado-label { color: #2563eb; }
+.resultado-box.errores .resultado-label      { color: #dc2626; }
+
+.resultado-errores-box {
+  background: #fef2f2;
+  border-radius: 12px;
+  padding: 0.75rem;
+}
+
+.resultado-errores-titulo {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #b91c1c;
+  margin-bottom: 0.5rem;
+}
+
+.resultado-error-linea {
+  font-size: 0.75rem;
+  color: #dc2626;
+}
+
+@media (max-width: 640px) {
+  .importar-title {
+    font-size: 1.5rem;
+  }
+}

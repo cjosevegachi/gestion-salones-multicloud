@@ -1,0 +1,448 @@
+/* historial.css */
+
+
+
+/* ─────────────────────────────
+   CONTENEDOR (SCROLL SOLO EN DETALLE)
+───────────────────────────── */
+
+.layout-content:has(.historial-container) {
+  overflow-y: hidden !important;
+}
+
+.historial-container {
+  @apply w-full max-w-full flex flex-col overflow-hidden;
+  height: 100%;
+  max-height: 100%;
+}
+
+/* ─────────────────────────────
+   HEADER
+───────────────────────────── */
+
+.historial-header {
+  @apply flex
+  flex-col sm:flex-row
+  sm:items-center
+  justify-between
+  gap-3 sm:gap-4
+  mb-4 sm:mb-5
+  shrink-0;
+}
+
+.historial-title-box {
+  @apply flex
+  items-center
+  gap-3 sm:gap-4;
+}
+
+.historial-title {
+  @apply text-2xl sm:text-3xl lg:text-4xl
+  font-bold
+  text-gray-800;
+}
+
+.historial-subtitle {
+  @apply text-gray-500
+  text-xs sm:text-sm
+  mt-0.5 sm:mt-1;
+}
+
+/* ─────────────────────────────
+   TABS
+───────────────────────────── */
+
+.historial-tabs {
+  @apply flex
+  items-center
+  gap-1.5
+  bg-gray-100/90
+  p-1.5
+  rounded-2xl
+  border
+  border-gray-200/80;
+}
+
+.historial-tab {
+  @apply flex
+  items-center
+  gap-2
+  px-4
+  py-2.5
+  rounded-xl
+  text-xs sm:text-sm
+  font-semibold
+  text-gray-500
+  transition-all
+  cursor-pointer
+  border-none
+  bg-transparent;
+}
+
+.historial-tab:hover {
+  @apply text-gray-800;
+}
+
+.historial-tab.activo {
+  @apply bg-white
+  text-green-700
+  shadow-sm;
+}
+
+.historial-role-badge {
+  @apply inline-flex
+  items-center
+  gap-1.5
+  bg-emerald-50
+  text-emerald-700
+  px-3
+  py-1
+  rounded-full
+  text-xs
+  font-bold
+  whitespace-nowrap;
+}
+
+/* ─────────────────────────────
+   FILTROS
+───────────────────────────── */
+
+.historial-filtros {
+  @apply bg-white
+  rounded-2xl sm:rounded-[24px]
+  border
+  border-gray-200/80
+  shadow-sm
+  p-3.5 sm:p-5
+  mb-4
+  flex
+  flex-wrap
+  gap-3 sm:gap-4
+  items-end
+  shrink-0;
+}
+
+.historial-input-group {
+  @apply flex
+  flex-col
+  gap-1.5 sm:gap-2
+  flex-1
+  min-w-[180px];
+}
+
+.historial-input-group label {
+  @apply text-xs sm:text-sm
+  font-semibold
+  text-gray-600
+  ml-1;
+}
+
+/* INPUT */
+
+.historial-input-icon {
+  @apply flex
+  items-center
+  gap-2.5 sm:gap-3
+  bg-[#F7FAF8]
+  border
+  border-gray-200
+  rounded-xl sm:rounded-2xl
+  px-3.5 sm:px-4
+  h-12 sm:h-14
+  w-full
+  transition-all
+  duration-300;
+}
+
+.historial-input-icon:hover {
+  @apply border-green-300;
+}
+
+.historial-input-icon:focus-within {
+  @apply ring-4
+  ring-green-100
+  border-green-400
+  bg-white;
+}
+
+.historial-input-icon svg {
+  @apply text-green-600 shrink-0;
+}
+
+.historial-input-icon input,
+.historial-input-icon select {
+  @apply bg-transparent
+  outline-none
+  w-full
+  text-xs sm:text-sm
+  font-medium
+  text-gray-700;
+}
+
+/* ─────────────────────────────
+   DATE PICKER MODERNO
+───────────────────────────── */
+
+.historial-input-icon input[type="date"] {
+  @apply relative
+  w-full
+  bg-transparent
+  text-gray-700
+  font-medium
+  cursor-pointer;
+
+  color-scheme: light;
+}
+
+/* ocultar icono nativo */
+
+.historial-input-icon input[type="date"]::-webkit-calendar-picker-indicator {
+  opacity: 0;
+  position: absolute;
+  right: 0;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+}
+
+/* texto */
+
+.historial-input-icon input[type="date"]::-webkit-datetime-edit {
+  color: #374151;
+  font-weight: 500;
+}
+
+/* focus */
+
+.historial-input-icon input[type="date"]:focus {
+  outline: none;
+}
+
+/* firefox */
+
+input[type="date"] {
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  color-scheme: light;
+}
+
+/* BOTON */
+
+.historial-clear-btn {
+  @apply h-12 sm:h-14
+  px-5 sm:px-6
+  rounded-xl sm:rounded-2xl
+  bg-red-50
+  hover:bg-red-100
+  text-red-600
+  font-semibold
+  text-xs sm:text-sm
+  flex
+  items-center
+  justify-center
+  gap-2
+  transition-all
+  duration-300
+  hover:-translate-y-0.5;
+}
+
+/* ─────────────────────────────
+   ÁREA SCROLLABLE POR DÍAS
+───────────────────────────── */
+
+.historial-scroll-area {
+  @apply flex-1 min-h-0 overflow-y-auto pr-1 space-y-3;
+  scrollbar-width: thin;
+  scrollbar-color: #cbd5e1 transparent;
+}
+
+.historial-scroll-area::-webkit-scrollbar {
+  width: 6px;
+}
+
+.historial-scroll-area::-webkit-scrollbar-thumb {
+  @apply bg-slate-300 rounded-full;
+}
+
+.historial-scroll-area::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.historial-dia-card {
+  @apply bg-white
+  rounded-2xl
+  border
+  border-gray-200/80
+  shadow-sm
+  overflow-hidden;
+}
+
+.historial-dia-header {
+  @apply w-full
+  text-left
+  px-4 sm:px-5
+  py-3.5 sm:py-4
+  bg-gradient-to-r from-emerald-50/80 to-white
+  hover:from-emerald-100/70
+  transition
+  flex
+  items-center
+  justify-between
+  gap-3
+  flex-wrap
+  cursor-pointer;
+}
+
+.historial-dia-header.abierto {
+  @apply border-b border-gray-100;
+}
+
+.historial-dia-table-wrap {
+  @apply w-full overflow-x-auto;
+}
+
+/* ─────────────────────────────
+   TABLA
+───────────────────────────── */
+
+.historial-table-container {
+  @apply bg-white
+  rounded-2xl sm:rounded-[24px]
+  border
+  border-gray-200/80
+  shadow-sm
+  overflow-hidden
+  overflow-x-auto;
+}
+
+.historial-table {
+  @apply w-full
+  border-collapse;
+}
+
+/* HEADER TABLA */
+
+.historial-table thead {
+  @apply bg-[#F7FAF8]
+  border-b
+  border-gray-200;
+}
+
+.historial-table th {
+  @apply text-left
+  px-3 sm:px-4
+  py-3 sm:py-4
+  text-xs sm:text-sm
+  font-bold
+  uppercase
+  tracking-wide
+  text-gray-500
+  whitespace-nowrap;
+}
+
+/* BODY */
+
+.historial-table tbody tr {
+  @apply border-b
+  border-gray-100
+  hover:bg-green-50/50
+  transition-all
+  duration-200;
+}
+
+.historial-table td {
+  @apply px-3 sm:px-4
+  py-3 sm:py-4
+  text-xs sm:text-sm
+  text-gray-600
+  whitespace-normal
+  break-words;
+}
+
+/* DOCENTE */
+
+.historial-docente {
+  @apply flex
+  items-center
+  gap-2.5 sm:gap-3
+  font-semibold
+  text-gray-800
+  whitespace-nowrap;
+}
+
+.historial-avatar {
+  @apply w-9 sm:w-11
+  h-9 sm:h-11
+  rounded-xl sm:rounded-2xl
+  bg-green-100
+  text-green-700
+  flex
+  shrink-0
+  items-center
+  justify-center
+  font-bold;
+}
+
+/* INFO */
+
+.historial-info {
+  @apply flex
+  items-center
+  gap-2
+  whitespace-nowrap;
+}
+
+.historial-info svg {
+  @apply text-green-600 shrink-0;
+}
+
+/* BADGE */
+
+.historial-badge {
+  @apply inline-flex
+  items-center
+  gap-1.5 sm:gap-2
+  bg-green-50
+  text-green-700
+  px-3 sm:px-4
+  py-1 sm:py-2
+  rounded-full
+  text-[11px] sm:text-xs
+  font-bold;
+}
+
+/* EMPTY */
+
+.historial-empty {
+  @apply text-center
+  py-12 sm:py-20
+  text-gray-400
+  text-base sm:text-lg
+  font-medium;
+}
+
+/* SCROLL */
+
+.historial-table-container::-webkit-scrollbar {
+  height: 6px;
+}
+
+.historial-table-container::-webkit-scrollbar-thumb {
+  @apply bg-green-200
+  rounded-full;
+}
+
+/* ─────────────────────────────
+   RESPONSIVE
+───────────────────────────── */
+
+@media (max-width: 640px) {
+  .historial-filtros {
+    @apply flex-col items-stretch;
+  }
+
+  .historial-clear-btn {
+    @apply w-full;
+  }
+}

@@ -1,0 +1,83 @@
+  services:
+    database:
+      image: ${DOCKER_USER:-crisveg}/db-click:latest
+      build:
+        context: .
+        dockerfile: database/Dockerfile
+      container_name: db_click
+      environment:
+        POSTGRES_USER: postgres
+        POSTGRES_PASSWORD: 1193572@
+        POSTGRES_DB: click
+      ports:
+        - "5432:5432"
+      volumes:
+        - pgdata:/var/lib/postgresql/data
+      networks:
+        - app-network
+      healthcheck:
+        test: ["CMD-SHELL", "pg_isready -U postgres -d click"]
+        interval: 5s
+        timeout: 5s
+        retries: 5
+
+    backend:
+      image: ${DOCKER_USER:-crisveg}/backend-service:latest
+      build:
+        context: ./backend
+        dockerfile: Dockerfile
+      container_name: backend_service
+      ports:
+        - "4000:4000"
+      environment:
+        - PORT=4000
+        - DB_HOST=database
+        - DB_PORT=5432
+        - DB_USER=postgres
+        - DB_PASSWORD=1193572@
+        - DB_NAME=click
+        - DATABASE_URL=postgresql://postgres:1193572%40@database:5432/click
+        - OPTIMIZER_SERVICE_URL=http://optimizer-service:5000
+        - OPTIMIZER_URL=http://optimizer-service:5000
+        - JWT_SECRET=mi_secreto_super_seguro_123
+        - JWT_EXPIRES_IN=7d
+      depends_on:
+        database:
+          condition: service_healthy
+      networks:
+        - app-network
+
+    frontend-web:
+      image: ${DOCKER_USER:-crisveg}/frontend-web:latest
+      build:
+        context: ./frontend-web
+        dockerfile: Dockerfile
+      container_name: frontend_service
+      ports:
+        - "3000:3000"
+      environment:
+        - PORT=3000
+      depends_on:
+        - backend
+      networks:
+        - app-network
+
+    optimizer-service:
+      image: ${DOCKER_USER:-crisveg}/optimizer-service:latest
+      build:
+        context: ./optimizer-service
+        dockerfile: Dockerfile
+      container_name: optimizer_service
+      ports:
+        - "5000:5000"
+      environment:
+        - PORT=5000
+      networks:
+        - app-network
+
+  volumes:
+    pgdata:
+
+  networks:
+    app-network:
+      driver: bridge

@@ -1,0 +1,252 @@
+/* ============================================================
+   HORARIO GENERAL — vista de agenda semanal aprobada
+   ============================================================ */
+
+.horario-header {
+  margin-bottom: 1.5rem;
+}
+
+.horario-title {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: #111827;
+}
+
+.horario-subtitle {
+  font-size: 0.9rem;
+  color: #6b7280;
+  margin-top: 0.2rem;
+}
+
+/* ── Filtros ────────────────────────────────────────────── */
+.horario-filtros {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 1rem;
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 18px;
+  padding: 1.25rem;
+  margin-bottom: 1.5rem;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.02);
+}
+
+.filtro-campo {
+  flex: 1 1 160px;
+}
+
+.filtro-campo-docente {
+  flex: 1.4 1 240px;
+}
+
+.filtro-campo label {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #374151;
+  margin-bottom: 0.35rem;
+}
+
+.filtro-campo select,
+.filtro-campo input {
+  width: 100%;
+  border: 1px solid #d1d5db;
+  border-radius: 12px;
+  padding: 0.65rem 0.85rem;
+  font-size: 0.85rem;
+  background-color: #ffffff;
+  color: #111827;
+  color-scheme: light;
+  outline: none;
+  transition: 0.2s;
+}
+
+.filtro-campo select:focus,
+.filtro-campo input:focus {
+  border-color: #19A34A;
+  box-shadow: 0 0 0 3px rgba(25, 163, 74, 0.15);
+}
+
+.clase-correo {
+  font-size: 0.72rem;
+  color: #6b7280;
+  word-break: break-all;
+}
+
+.filtro-limpiar {
+  font-size: 0.85rem;
+  color: #19A34A;
+  font-weight: 600;
+  background: none;
+  border: none;
+  text-decoration: underline;
+  cursor: pointer;
+  padding: 0.65rem 0;
+}
+
+/* ── Toggle vista ───────────────────────────────────────── */
+.vista-toggle {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.vista-toggle button {
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 0.55rem 1rem;
+  border-radius: 12px;
+  border: 1px solid #e5e7eb;
+  background: #fff;
+  color: #4b5563;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.vista-toggle button.activo {
+  background: #19A34A;
+  color: #fff;
+  border-color: #19A34A;
+  box-shadow: 0 4px 12px rgba(25, 163, 74, 0.25);
+}
+
+/* ── Cuadrícula semanal ─────────────────────────────────── */
+.grid-semanal-wrap {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  background: #fff;
+  border-radius: 20px;
+  border: 1px solid #e5e7eb;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+}
+
+.grid-semanal {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(180px, 1fr));
+  min-width: 960px;
+}
+
+.grid-dia-header {
+  background: #f9fafb;
+  padding: 0.85rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #374151;
+  text-align: center;
+  text-transform: capitalize;
+  border-bottom: 1px solid #e5e7eb;
+  border-right: 1px solid #f3f4f6;
+  position: sticky;
+  top: 0;
+}
+
+.grid-dia-columna {
+  border-right: 1px solid #f3f4f6;
+  padding: 0.75rem;
+  min-height: 140px;
+}
+
+.clase-card {
+  background: #ecfdf5;
+  border-left: 4px solid #19A34A;
+  border-radius: 10px;
+  padding: 0.6rem 0.75rem;
+  margin-bottom: 0.6rem;
+  font-size: 0.8rem;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+}
+
+.clase-hora {
+  font-weight: 700;
+  color: #15803d;
+}
+
+.clase-materia {
+  font-weight: 700;
+  color: #111827;
+  margin-top: 0.2rem;
+}
+
+.clase-detalle {
+  color: #6b7280;
+  margin-top: 0.15rem;
+  font-size: 0.75rem;
+}
+
+.grid-dia-vacio {
+  font-size: 0.8rem;
+  color: #9ca3af;
+  text-align: center;
+  padding: 1.5rem 0;
+}
+
+/* ── Vista tabla ────────────────────────────────────────── */
+.tabla-horario-wrap {
+  background: #fff;
+  border-radius: 20px;
+  border: 1px solid #e5e7eb;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+}
+
+.tabla-horario {
+  width: 100%;
+  min-width: 650px;
+  font-size: 0.85rem;
+  border-collapse: collapse;
+}
+
+.tabla-horario thead tr {
+  background: #f9fafb;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.tabla-horario th {
+  text-align: left;
+  padding: 0.85rem 1.2rem;
+  font-weight: 700;
+  font-size: 0.75rem;
+  color: #6b7280;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+}
+
+.tabla-horario td {
+  padding: 0.85rem 1.2rem;
+  color: #374151;
+  border-bottom: 1px solid #f3f4f6;
+  font-size: 0.85rem;
+}
+
+.tabla-horario tbody tr:hover {
+  background: #f9fafb;
+}
+
+.sin-horario {
+  padding: 3rem 1.5rem;
+  text-align: center;
+  color: #9ca3af;
+  font-size: 0.9rem;
+}
+
+@media (max-width: 640px) {
+  .horario-title {
+    font-size: 1.5rem;
+  }
+
+  .horario-filtros {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .filtro-campo {
+    width: 100%;
+  }
+
+  .filtro-limpiar {
+    text-align: center;
+  }
+}

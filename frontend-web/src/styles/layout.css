@@ -1,0 +1,255 @@
+
+/* ─────────────────────────────
+   LAYOUT
+───────────────────────────── */
+
+.layout-container {
+  @apply relative flex h-screen w-full overflow-hidden bg-[#EEF5F1];
+}
+
+.layout-main-wrapper {
+  @apply flex-1 flex flex-col h-screen min-w-0 overflow-hidden;
+}
+
+.layout-content {
+  @apply flex-1 overflow-y-auto overflow-x-hidden p-3.5 sm:p-5 md:p-6 lg:p-8 min-w-0;
+}
+
+/* ─────────────────────────────
+   MOBILE TOPBAR
+───────────────────────────── */
+
+.mobile-topbar {
+  @apply h-16 bg-[#012F16] text-white flex items-center justify-between px-4 shrink-0 shadow-md z-10;
+}
+
+.mobile-menu-btn {
+  @apply p-2 rounded-xl bg-white/10 hover:bg-white/20 active:scale-95 transition text-white flex items-center justify-center;
+}
+
+.mobile-topbar-info {
+  @apply flex flex-col items-center;
+}
+
+.mobile-topbar-title {
+  @apply text-base font-bold leading-tight;
+}
+
+.mobile-topbar-role {
+  @apply text-[10px] text-[#6F9A86] uppercase tracking-wider font-semibold;
+}
+
+.mobile-user-avatar {
+  @apply w-9 h-9 rounded-xl bg-[#19A34A] flex items-center justify-center text-white font-bold text-sm shadow;
+}
+
+/* ─────────────────────────────
+   SIDEBAR & BACKDROP
+───────────────────────────── */
+
+.sidebar-backdrop {
+  @apply fixed inset-0 bg-black/60 backdrop-blur-sm z-40 lg:hidden transition-opacity duration-300;
+}
+
+.sidebar {
+  @apply fixed inset-y-0 left-0 z-50 w-[280px] sm:w-[300px] bg-[#012F16] text-white flex flex-col 
+  transition-transform duration-300 ease-in-out -translate-x-full shadow-2xl
+  lg:static lg:translate-x-0 lg:shadow-none lg:z-auto lg:shrink-0;
+}
+
+.sidebar-open {
+  @apply translate-x-0;
+}
+
+.sidebar-close-btn {
+  @apply p-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-white transition flex items-center justify-center;
+}
+
+/* HEADER */
+
+.sidebar-header {
+  @apply px-4 pt-4 pb-3 shrink-0 border-b border-white/5;
+}
+
+.sidebar-brand-badge {
+  @apply w-8 h-8 rounded-xl bg-emerald-500/15 border border-emerald-400/30 flex items-center justify-center shrink-0 shadow-inner;
+}
+
+.sidebar-title {
+  @apply text-sm lg:text-base font-bold leading-snug text-white tracking-tight;
+}
+
+.sidebar-role-badge {
+  @apply inline-block text-[9px] font-semibold text-[#8EBAA3] bg-white/5 border border-white/10 px-2 py-0.5 rounded-full uppercase tracking-wider mt-0.5;
+}
+
+/* NAV */
+
+.sidebar-nav {
+  @apply flex-1 px-3 py-2 overflow-y-auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255,255,255,0.2) transparent;
+}
+
+.sidebar-nav::-webkit-scrollbar {
+  display: none;
+}
+
+.sidebar-menu {
+  @apply space-y-1;
+}
+
+/* LINKS */
+
+.sidebar-link {
+  @apply flex
+  items-center
+  gap-2.5
+  px-3
+  py-2
+  rounded-xl
+  transition-all
+  duration-200
+  text-[#A7C0B1];
+}
+
+.sidebar-link:hover {
+  @apply bg-white/10 text-white translate-x-1;
+}
+
+.sidebar-link-active {
+  @apply bg-gradient-to-r from-[#19A34A] to-[#15803D]
+  text-white
+  shadow-lg shadow-emerald-950/40
+  border border-emerald-400/30;
+}
+
+.sidebar-link-text {
+  @apply text-xs lg:text-[13px] font-medium leading-none;
+}
+
+/* SECCIÓN */
+
+.sidebar-section {
+  @apply mt-3 lg:mt-4;
+}
+
+.sidebar-section-title {
+  @apply text-[10px] lg:text-[11px]
+  font-bold
+  tracking-[0.18em]
+  text-[#6F9A86]
+  uppercase
+  px-3
+  mb-1.5;
+}
+
+/* FOOTER */
+
+.sidebar-footer {
+  @apply p-3 shrink-0 border-t border-white/5;
+}
+
+.sidebar-user-box {
+  @apply bg-white/5 backdrop-blur-md border border-white/10 rounded-2xl p-2.5 shadow-sm hover:border-white/20 transition-all;
+}
+
+.sidebar-user {
+  @apply flex items-center gap-2.5 mb-2;
+}
+
+.sidebar-avatar {
+  @apply w-8 h-8
+  rounded-xl
+  bg-gradient-to-br from-[#19A34A] to-[#15803D]
+  border border-emerald-400/30
+  flex
+  items-center
+  justify-center
+  text-white
+  font-bold
+  text-xs
+  shadow-md;
+}
+
+.sidebar-user-info {
+  @apply flex-1 overflow-hidden;
+}
+
+.sidebar-user-name {
+  @apply font-semibold text-xs text-white truncate;
+}
+
+.sidebar-user-email {
+  @apply text-[10px] text-[#9AB5A7] truncate;
+}
+
+/* LOGOUT */
+
+.sidebar-logout {
+  @apply w-full
+  flex
+  items-center
+  justify-center
+  gap-1.5
+  py-1.5
+  rounded-xl
+  bg-red-500/10
+  text-red-400
+  hover:bg-red-500/20
+  border border-red-500/20
+  hover:border-red-500/30
+  transition-all
+  text-xs
+  font-medium
+  active:scale-[0.98];
+}
+
+/* ─────────────────────────────
+   DESKTOP RESPONSIVE OVERRIDES (PC)
+───────────────────────────── */
+@media (min-width: 1024px) {
+  .mobile-topbar {
+    display: none !important;
+  }
+
+  .sidebar-backdrop {
+    display: none !important;
+  }
+
+  .sidebar-close-btn {
+    display: none !important;
+  }
+
+  .sidebar {
+    position: static !important;
+    transform: none !important;
+    box-shadow: none !important;
+    z-index: auto !important;
+    flex-shrink: 0 !important;
+    width: 280px !important;
+  }
+
+  .layout-container {
+    display: flex !important;
+    height: 100vh !important;
+    width: 100vw !important;
+    overflow: hidden !important;
+  }
+
+  .layout-main-wrapper {
+    flex: 1 !important;
+    height: 100vh !important;
+    display: flex !important;
+    flex-direction: column !important;
+    min-width: 0 !important;
+    overflow: hidden !important;
+  }
+
+  .layout-content {
+    flex: 1 !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    padding: 1.5rem 2rem !important;
+  }
+}

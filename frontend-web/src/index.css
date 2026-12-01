@@ -1,0 +1,55 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* VARIABLES */
+:root {
+  --text: #6b6375;
+  --text-h: #08060d;
+  --bg: #fff;
+  --border: #e5e4e7;
+  --code-bg: #f4f3ec;
+  --accent: #aa3bff;
+  --accent-bg: rgba(170, 59, 255, 0.1);
+  --accent-border: rgba(170, 59, 255, 0.5);
+  --social-bg: rgba(244, 243, 236, 0.5);
+  --shadow:
+    rgba(0, 0, 0, 0.1) 0 10px 15px -3px,
+    rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
+
+  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
+  --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
+  --mono: ui-monospace, Consolas, monospace;
+
+  font: 18px/145% var(--sans);
+  letter-spacing: 0.18px;
+  color-scheme: light;
+  accent-color: #19a34a;
+  color: var(--text);
+  background: var(--bg);
+}
+
+/* RESPONSIVE (fuera de root) */
+@media (max-width: 1024px) {
+  :root {
+    font-size: 16px;
+  }
+}
+
+/* Asegurar fondo blanco y texto oscuro legible en todos los selects y sus opciones */
+select,
+select option,
+select optgroup {
+  color-scheme: light;
+  background-color: #ffffff;
+  color: #111827;
+}
+
+select option:checked {
+  background-color: #dcfce7;
+  color: #111827;
+}
+
+select option:disabled {
+  color: #6b7280;
+}

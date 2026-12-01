@@ -1,0 +1,31 @@
+# Dependencias y compilaciones
+node_modules/
+frontend-web/dist/
+__pycache__/
+*.pyc
+.venv/
+
+# Secretos y llaves privadas (NUNCA subir a GitHub)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Terraform (se suben los .tf, NO los plugins ni el estado local)
+**/.terraform/
+*.tfstate
+*.tfstate.*
+crash.log
+*.tfvars
+!terraform.tfvars.example
+
+# Flutter / Mobile
+**/build/
+**/.dart_tool/
+**/.flutter-plugins*
+
+# Sistema operativo y editores
+.DS_Store
+Thumbs.db
+.vscode/
